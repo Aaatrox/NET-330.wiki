@@ -23,4 +23,13 @@ Make sure both interfaces (ends of connection) are set to **Trunk**
 
 # Lab 3-3
 
-## 
+## Pool Creation
+Navigate to the **Services** tab on the server that will be used for DHCP<br />
+Click on **DHCP** and turn it on<br />
+Name the pool, set the Default Gateway, Start IP, Subnet, and Max Users<br />
+(Leave DNS Server, TFTP Server, and WLC Address as 0.0.0.0)<br />
+Add the pool
+
+## DHCP Relay
+In the interface for each VLAN, use the **ip helper-address** command:<br />
+**(config-if) ip helper-address _[DHCP address]_**
