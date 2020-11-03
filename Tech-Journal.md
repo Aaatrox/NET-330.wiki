@@ -5,7 +5,7 @@
 **(config)# interface _[interface]_:** config mode to specific interface or VLAN configuration (config to config-if)<br />
 **(config-if)# ip address _[IP address] [subnet mask]_:** configures interface address<br />
 **(config-if)# no shutdown:** enables interface<br />
-**exit:** return to previous configuration level
+**# exit:** return to previous configuration level
 
 # Lab 2-1
 
@@ -66,3 +66,18 @@ Update DHCP pools with the new DNS address to assign the DNS server to clients
 **(config-if)# exit**<br />
 **(config)# ip nat inside source static _["inside" device address] [NAT address]_**<br />
 (i.e. **(config)# ip nat inside source static 10.0.0.2 50.0.0.1**)
+
+# Lab 5-2
+
+## PAT Configuration
+**(config)# ip nat pool _[pool name] [start IP address] [end IP address]_ netmask _[subnet mask]_:** Creates the address pool<br />
+**(config)# access-list 1 permit _[internal IP address] [wildcard mask]_:** Defines which internal IPs can use the pool<br />
+**(config)# ip nat inside source list 1 pool _[pool name]_ overload:** Assigns pool and access rule to interface with NAT statement, which allows all addresses in the access list to be translated when traveling from the "inside" to the "outside"<br />
+**# show ip nat translations:** Verify PAT is working as intended
+
+# Lab 7-1
+
+## OSPF Configuration
+**(config-if)# router ospf _[instance number]_:** Creates the OSPF instance (config-if to config-router)<br />
+**(config-router)# network _[network address] [wildcard mask]_ area 0:** OSPF advertises on Area 0 to all directly connected networks<br />
+Repeat steps on each router interface
